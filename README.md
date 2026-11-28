@@ -21,7 +21,7 @@ are everywhere. The format for how a payment was _authorised and executed_ barel
     <tr>
       <td><a href="https://github.com/Balanov/pact"><b>PACT</b></a><br>the format: quote, consent, commit, receipt, chained by digests. A GitHub template, five conformance vectors, and a spec any language can implement byte for byte.</td>
       <td><a href="https://github.com/Balanov/attest"><b>attest</b></a><br>an independent Go verifier: one static binary, standard library only, offline, fail-closed. Proves the format is portable.</td>
-      <td><a href="https://github.com/Balanov/pact-store"><b>pact-store</b></a><br>a reference merchant with a browser demo you can run in thirty seconds. Copy it into your own stack.</td>
+      <td><a href="https://github.com/Balanov/pact-store"><b>pact-store</b></a><br>a reference merchant with a browser demo you can run in thirty seconds. Copy it into your own stack.<br><a href="https://github.com/Balanov/pact-conformance"><b>pact-conformance</b></a><br>a GitHub Action that verifies a payment trail in CI and ships a badge.<br><a href="https://github.com/Balanov/awesome-pact"><b>awesome-pact</b></a><br>implementations, merchants and writing, open for additions.</td>
     </tr>
   </table>
 </div>
