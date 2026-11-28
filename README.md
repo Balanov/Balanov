@@ -10,6 +10,8 @@
   </p>
 </div>
 
+PACT here means Protocol for Agent-initiated Commerce Transactions - the format in [github.com/Balanov/pact](https://github.com/Balanov/pact), not the unrelated PACT by openpactprotocol.
+
 ## The current wave: agent-initiated payments
 
 An agent that can spend money needs one thing the stack does not give it: a way for somebody else
