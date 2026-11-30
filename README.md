@@ -55,6 +55,17 @@ authors, and each author brings their own audience.
 - [mcp-attest](https://github.com/Balanov/mcp-attest) — authorization conformance harness for MCP servers
 - [held](https://github.com/Balanov/held), [asbuilt](https://github.com/Balanov/asbuilt), [until](https://github.com/Balanov/until), [priemka](https://github.com/Balanov/priemka) — evidence-gated measurement
 
+## On balanov.pro
+
+Practical pages on running AI agents (in Russian):
+
+- [Working with AI agents](https://balanov.pro/ai-agents/) - what the tools do and which are free
+- [Setting up an AI agent](https://balanov.pro/ai-agent-setup/) - connect, install, run locally
+- [Chatting with AI agents](https://balanov.pro/ai-agent-chat/) - one agent and several agents in one chat
+- [Building a system of AI agents](https://balanov.pro/ai-agent-system/) - roles, handoff contracts, verification
+- [Learning to work with AI agents](https://balanov.pro/ai-agent-learning/) - reading logs, training quality
+- [Map of the ecosystem](https://balanov.pro/all/) - every project in one place
+
 ## What these have in common
 
 Small surfaces, explicit boundaries, fail-closed behaviour, and a command behind every claim.
