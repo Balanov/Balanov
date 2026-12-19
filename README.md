@@ -13,6 +13,8 @@
 
 I build small, fail-closed tools for AI agents and write about how I choose them.
 
+**One Byte Apart** · I test where coding agents lose tool output. [Try the one-byte experiment](https://balanov.github.io/one-byte-apart/) or [run the offline CLI](https://github.com/Balanov/one-byte-apart#readme).
+
 ## The family
 
 - [uncut](https://github.com/Balanov/uncut) — the lossless, headless coding agent harness
