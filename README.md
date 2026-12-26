@@ -25,6 +25,9 @@ I build small, fail-closed tools for AI agents and write about how I choose them
 - [verdict](https://github.com/Balanov/verdict) — 197 KB semantic verifier for AI agent tool calls
 - [equal](https://github.com/Balanov/equal) — real API traffic into a local sandbox and an OpenAPI spec
 - [skein](https://github.com/Balanov/skein) — fail-closed swarm orchestration
+- [ghost-research](https://github.com/Balanov/ghost-research) — local scanner for repeated work in Python and 17 more languages, with reproducible timings
+- [setti](https://github.com/Balanov/setti) — native Windows settings launcher: fuzzy search over 220 settings pages in 3.4 MB
+- [machine-labor-atlas](https://github.com/Balanov/machine-labor-atlas) — where AI-assisted code goes: 131 links to 33 open-source projects
 
 Also: [mcp-attest](https://github.com/Balanov/mcp-attest), [held](https://github.com/Balanov/held), [asbuilt](https://github.com/Balanov/asbuilt), [until](https://github.com/Balanov/until), [priemka](https://github.com/Balanov/priemka), [readiness-probe](https://github.com/Balanov/readiness-probe).
 
