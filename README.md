@@ -11,9 +11,17 @@
   </p>
 </div>
 
-[![What did the agent actually do?](docs/readme/field-note.svg)](https://github.com/Balanov/proof-mcp)
+<a href="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=1"><img width="100%" src="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=1" alt="Anton Balanov: a missed test, a slide, a sample and a payment trail."></a>
 
-**[proof-mcp](https://github.com/Balanov/proof-mcp)** · Recheck what a command actually proved. One passing test can still hide a missing one.
+<details>
+<summary><strong>Explore the tools and the evidence behind these examples</strong></summary>
+
+- [proof-mcp](https://github.com/Balanov/proof-mcp) · Which tests actually ran?
+- [office-proof-mcp](https://github.com/Balanov/office-proof-mcp) · Does the slide agree with the workbook?
+- [Machine Labor Atlas](https://github.com/Balanov/machine-labor-atlas) · What changes if you drop one recipient?
+- [PACT conformance](https://github.com/Balanov/pact-conformance) · Does the trail include consent?
+
+</details>
 
 I build small, fail-closed tools for AI agents and write about how I choose them.
 
