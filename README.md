@@ -1,6 +1,6 @@
-<a href="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=4"><img width="100%" src="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=4" alt="Anton Balanov · AI agent infrastructure. Both runs exited 1. After a shim fix, the model can see which run printed got 0 and which printed got 7."></a>
+<a href="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=5"><img width="100%" src="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=5" alt="Anton Balanov · AI agent infrastructure. 300+ stars and 60+ forks across 33 public repositories. Six examples show what went wrong and what the tools caught."></a>
 
-I build **open-source infrastructure for AI agents**. When a command fails, I want to see the actual error. When I stop an agent, I want its child processes to stop too.
+I build **open-source infrastructure for AI agents**. When an agent says “done”, I want to know which tests ran, which files changed and whether its workers actually stopped.
 
 **[Try One Byte Apart ↗](https://balanov.github.io/one-byte-apart/)** · Click **Add one byte** to make `got 0` and `got 7` look identical in OpenCode’s recent history. Remove it to bring the difference back.
 
@@ -20,9 +20,18 @@ Before the fix, the next requests were byte-for-byte identical. The fixed build 
 
 </details>
 
-## What breaks in practice
+## How the tools fit together
 
-**The $101 test passed. What happened at $100?** Node skipped `shipping.check.cjs`. [proof-mcp](https://github.com/Balanov/proof-mcp#readme) accepted the one passing test by default. Raising the minimum to two caught the gap in the **same saved run**.
+Choose the part you need. The tools work independently, from the first command to the final check.
+
+| Your task | Where to start |
+|:---|:---|
+| **Run an agent** | [shim](https://github.com/Balanov/shim#readme) connects models and tools in your terminal. [uncut](https://github.com/Balanov/uncut#readme) flags a response that ends too early. |
+| **Control actions** | [skein](https://github.com/Balanov/skein#readme) stops workers and rejects late results. [latch](https://github.com/Balanov/latch#readme) lets a service require approval before it acts. |
+| **Test an API** | [equal](https://github.com/Balanov/equal#readme) replays recorded traffic after the server shuts down. A compatibility check pinpoints changed fields such as `body/name`. |
+| **Check the result** | [verdict](https://github.com/Balanov/verdict#readme) interprets command output. [proof-mcp](https://github.com/Balanov/proof-mcp#readme) checks your requirements. [Office Proof](https://github.com/Balanov/office-proof-mcp#readme) compares a slide against its workbook. |
+
+**What does that catch?** The test for a $101 order passed, but Node skipped the test for exactly $100. Requiring two tests exposed the gap in the **same saved run**, without running the suite again.
 
 <details>
 <summary><strong>Reveal the $100 bug and the one-character fix</strong></summary>
@@ -38,41 +47,57 @@ Now both tests run and pass. A minimum count can catch a missing test, but it ca
 
 </details>
 
-**The API is offline. Can I still test the client?** [equal](https://github.com/Balanov/equal#readme) replayed saved responses after the server shut down. An unknown request returned `404` locally. A separate [compatibility check](https://github.com/Balanov/equal/blob/8b7198a52fc04fbc590f9caa747f330168a85355/bench/results/windows-amd64-proof.json) caught the exact field that changed: `body/name` went from `Ada` to `Broken`.
+## Architecture · two checks, shared evidence
 
-**The agent stopped. Did its workers?** [skein](https://github.com/Balanov/skein#readme) stopped eight process trees per run. The [Windows test](https://github.com/Balanov/skein/blob/64240e57a8582c58c92045ee5a859f8c75448726/bench/results/windows-amd64-stop.json) checked that the children stopped sending heartbeats too, across all 160 trees.
+A test runner can miss a test. A slide can show **999** when the workbook says **120**. Different checks catch these mistakes. Both tools use the same library to record what they found.
 
-**The slide looks right. Revenue is wrong.** PowerPoint said `999`. Excel said `120`. [Office Proof](https://github.com/Balanov/office-proof-mcp#readme) passed the layout but [flagged the mismatch](https://github.com/Balanov/office-proof-mcp/blob/c8c293703b3cf967ec34527ace870e29c1f4e915/bench/head_to_head.json#L817-L838) when given the source workbook.
-
-## Pick a tool
-
-| I need to… | Start here |
-|:---|:---|
-| Run an agent locally | [shim](https://github.com/Balanov/shim) for terminal work, [uncut](https://github.com/Balanov/uncut#readme) for headless runs. A [cut-off response](https://github.com/Balanov/uncut/blob/a1a6c29a87cd32eebce7ccde853f950fb7e2df70/bench/results/windows-amd64-proof.json) produced exit code `3` and no partial answer on stdout. |
-| Control what happens next | [skein](https://github.com/Balanov/skein) rejects late results. [latch](https://github.com/Balanov/latch#readme) lets a service require approval before committing an action. |
-| Verify a result | [equal](https://github.com/Balanov/equal) compares API behavior. [verdict](https://github.com/Balanov/verdict) classifies command outcomes locally. |
-
-<sub>GitHub · 29 Dec 2026 · 314 ★ and 60 forks across the six tools in the table above, including <a href="https://github.com/Balanov/uncut">uncut</a> (100+ stars) and <a href="https://github.com/Balanov/shim">shim</a> (80+).</sub>
+<a href="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/architecture.svg"><img src="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/architecture.svg" width="100%" alt="proof-mcp evaluates a command against requirements. office-proof-mcp checks a slide against Excel. Each uses mcp-attest receipt functions to keep its own local record."></a>
 
 <details>
-<summary><strong>More hands-on examples</strong> · Logs, payments and research</summary>
+<summary><strong>Follow the code</strong> · classification, acceptance rules and local receipts</summary>
 
-- [Find the odd failure among 100 logs](https://balanov.github.io/chunk-fold/?case=http) · [Chunk Fold](https://github.com/Balanov/chunk-fold) groups repeated failures and keeps every original. [CLI](https://www.npmjs.com/package/chunk-fold)
-- [Compare two €146 receipts](https://github.com/Balanov/pact-conformance) · One trail is missing consent. A matching total can’t prove approval.
-- [Remove one recipient](https://github.com/Balanov/machine-labor-atlas) · In this sample, excluding Sqruff leaves 32 of 131 links. [Try the recount](https://balanov.github.io/machine-labor-atlas/#lab).
+- **Command.** [proof-mcp’s classifier](https://github.com/Balanov/proof-mcp/blob/4a42c3ae6b07b43bd40cd3f2546858afac7d6089/src/proof_mcp/classify.py) combines rules with the local [verdict-tiny model](https://github.com/Balanov/verdict). [Acceptance checks](https://github.com/Balanov/proof-mcp/blob/4a42c3ae6b07b43bd40cd3f2546858afac7d6089/src/proof_mcp/tools.py#L190-L206) decide whether the evidence supports the claim. A `success` label can still yield `proven: false`.
+- **Document.** [office-proof-mcp](https://github.com/Balanov/office-proof-mcp/blob/c8c293703b3cf967ec34527ace870e29c1f4e915/src/office_proof_mcp/verify.py) requires every blocking check to pass. In the [saved example](https://github.com/Balanov/office-proof-mcp/blob/c8c293703b3cf967ec34527ace870e29c1f4e915/bench/head_to_head.json#L817-L838), layout passed and the number failed the comparison with the supplied source.
+- **Shared code, separate records.** The [command store](https://github.com/Balanov/proof-mcp/blob/4a42c3ae6b07b43bd40cd3f2546858afac7d6089/src/proof_mcp/store.py) and [document evidence module](https://github.com/Balanov/office-proof-mcp/blob/c8c293703b3cf967ec34527ace870e29c1f4e915/src/office_proof_mcp/evidence.py) both import [mcp-attest receipt functions](https://github.com/Balanov/mcp-attest/blob/97da38cd7c750e4728ef04ebefbdc81ac2850283/src/mcp_attest/receipts.py). A record documents the checks performed. It cannot cover a requirement nobody specified.
 
 </details>
 
+## Benchmarks · what the tests establish
+
+Recorded Windows runs, not production guarantees. Open a result for the raw data or the method to reproduce it.
+
+| Question | Observed result |
+|:---|:---|
+| Did a cut-off reply reach the next step? | [uncut returned exit 3 and wrote 0 bytes of partial output](https://github.com/Balanov/uncut/blob/a1a6c29a87cd32eebce7ccde853f950fb7e2df70/bench/results/windows-amd64-proof.json) with a scripted provider. [Method](https://github.com/Balanov/uncut/blob/a1a6c29a87cd32eebce7ccde853f950fb7e2df70/bench/README.md) |
+| Did cancellation stop the children? | [160 of 160 process trees stopped](https://github.com/Balanov/skein/blob/64240e57a8582c58c92045ee5a859f8c75448726/bench/results/windows-amd64-stop.json). Child heartbeats stopped too. Median stop time: **142 ms** over 20 runs of eight trees. [Method](https://github.com/Balanov/skein/blob/64240e57a8582c58c92045ee5a859f8c75448726/bench/README.md) |
+| Did the client need the live API? | [equal passed 22 checks](https://github.com/Balanov/equal/blob/8b7198a52fc04fbc590f9caa747f330168a85355/bench/results/windows-amd64-proof.json) using a test server. Offline replay returned `404` for a missing recording. The compatibility test located `Ada` → `Broken`. [Method](https://github.com/Balanov/equal/blob/8b7198a52fc04fbc590f9caa747f330168a85355/bench/README.md) |
+
 <details>
-<summary><strong>More infrastructure</strong> · APIs, payment trails and local tools</summary>
+<summary><strong>What was measured?</strong> · Inputs, timing boundaries and limitations</summary>
 
-**Connect and approve** · [shim](https://github.com/Balanov/shim) brings tools into the terminal. [latch](https://github.com/Balanov/latch) defines the exchange between an agent and a service: quote, approval, commit and receipt. [Latch in the official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.Balanov%2Flatch/versions/0.2.4).
+- **uncut:** A separate test transported a 442,400-byte UTF-8 payload through a prompt and resume. This checks transport, not whether a model understood every byte.
+- **skein:** Timing starts with the stop command and ends when the run process exits. The test checks the heartbeats afterward. The median describes the group of eight trees, not one process.
+- **equal:** The test recorded three interactions, shut the upstream down, replayed them offline and then checked compatible and deliberately incompatible implementations. The 22 checks are not a throughput measurement.
 
-**Inspect code and systems** · [GHOST](https://github.com/Balanov/ghost-research) looks for repeated work in source code. [Setti](https://github.com/Balanov/setti) finds Windows settings. [asbuilt](https://github.com/Balanov/asbuilt) inventories a server.
+</details>
 
-**Verify a payment trail** · [PACT](https://github.com/Balanov/pact) links an offer, consent, a commit and a receipt. [Create a sample](https://github.com/Balanov/pact-store) · [Verify it offline](https://github.com/Balanov/attest) · [Explore the ecosystem](https://github.com/Balanov/awesome-pact)
+## Explore the ecosystem
 
-**More checks** · [mcp-attest](https://github.com/Balanov/mcp-attest) · [held](https://github.com/Balanov/held) · [until](https://github.com/Balanov/until) · [priemka](https://github.com/Balanov/priemka) · [readiness-probe](https://github.com/Balanov/readiness-probe)
+[Find the odd log in 100](https://balanov.github.io/chunk-fold/?case=http) · [Compare two €146 receipts](https://github.com/Balanov/pact-conformance) · [Remove a project from the atlas](https://balanov.github.io/machine-labor-atlas/#lab)
+
+<details>
+<summary><strong>All 33 public repositories</strong> · grouped by what you want to do</summary>
+
+- **Run agents** · [uncut](https://github.com/Balanov/uncut) · [shim](https://github.com/Balanov/shim) · [skein](https://github.com/Balanov/skein) · [until](https://github.com/Balanov/until)
+- **Connect services and test APIs** · [latch](https://github.com/Balanov/latch) ([MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.Balanov%2Flatch/versions/0.2.4)) · [equal](https://github.com/Balanov/equal) · [mcp-attest](https://github.com/Balanov/mcp-attest)
+- **Verify results and inspect failures** · [verdict](https://github.com/Balanov/verdict) · [proof-mcp](https://github.com/Balanov/proof-mcp) · [office-proof-mcp](https://github.com/Balanov/office-proof-mcp) · [Chunk Fold](https://github.com/Balanov/chunk-fold) ([CLI](https://www.npmjs.com/package/chunk-fold)) · [One Byte Apart](https://github.com/Balanov/one-byte-apart#readme) · [priemka](https://github.com/Balanov/priemka) · [held](https://github.com/Balanov/held)
+- **Check an agent payment trail** · [PACT specification](https://github.com/Balanov/pact) · [Reference store](https://github.com/Balanov/pact-store) · [Offline verifier](https://github.com/Balanov/attest) · [CI checks](https://github.com/Balanov/pact-conformance) · [Awesome PACT](https://github.com/Balanov/awesome-pact)
+- **Inspect software and machines** · [GHOST](https://github.com/Balanov/ghost-research) · [asbuilt](https://github.com/Balanov/asbuilt) · [Setti](https://github.com/Balanov/setti)
+- **Explore research and economics** · [Machine Labor Atlas](https://github.com/Balanov/machine-labor-atlas) · [Protennoia](https://github.com/Balanov/protennoia) · [readiness-probe](https://github.com/Balanov/readiness-probe) · [agent-roi](https://github.com/Balanov/agent-roi)
+- **Applications and distribution** · [BAIagent Director](https://github.com/Balanov/baiagent-director) · [BAIagent Free](https://github.com/Balanov/baiagent-free) · [Partner pilots](https://github.com/Balanov/baiagent-distribution) · [Enterprise](https://github.com/Balanov/balanov-pro-enterprise) · [2AOS](https://github.com/Balanov/2aos-core) · [Svoi](https://github.com/Balanov/svoi)
+- **Profile and navigation** · [Balanov](https://github.com/Balanov/Balanov)
+
+GitHub snapshot, 29 Dec 2026: **386 stars and 74 forks** across 33 public repositories owned by Balanov, excluding forks of other repositories. Counts are summed per repository, not unique users.
 
 </details>
 
