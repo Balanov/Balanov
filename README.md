@@ -1,13 +1,33 @@
-<a href="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=2"><img src="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=2" width="100%" alt="Anton Balanov. I build tools that check what AI agents actually did. Node exited 0, but no tests ran."></a>
+<a href="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=3"><img width="100%" src="https://raw.githubusercontent.com/Balanov/Balanov/main/docs/readme/field-note.svg?inline=3" alt="Anton Balanov. Open-source infrastructure for AI agents. Six featured projects, 300+ GitHub stars and 60 forks as of December 2026."></a>
 
-**[proof-mcp ↗](https://github.com/Balanov/proof-mcp#readme)** &nbsp; Node exited 0. Did any tests run?
+I build **local-first tools** for developers who need to run agents, control their actions and verify the results.
 
-**[uncut ↗](https://github.com/Balanov/uncut#readme)** &nbsp; Know when a model cuts its answer short.
+| Task | Tools and GitHub stars |
+|:---|:---|
+| **Run** | **[uncut](https://github.com/Balanov/uncut#readme)** `★ 100+` &nbsp; Run coding agents headlessly and detect cut-off responses.<br>**[shim](https://github.com/Balanov/shim#readme)** `★ 80+` &nbsp; Use models, MCP tools and skills from the terminal. |
+| **Control** | **[skein](https://github.com/Balanov/skein#readme)** `★ 25+` &nbsp; Coordinate agents and reject stale results.<br>**[latch](https://github.com/Balanov/latch#readme)** `★ 25+` &nbsp; Require approval before an agent commits an action. |
+| **Verify** | **[equal](https://github.com/Balanov/equal#readme)** `★ 30+` &nbsp; Replay API calls offline and export an OpenAPI spec.<br>**[verdict](https://github.com/Balanov/verdict#readme)** `★ 40+` &nbsp; Classify command outcomes with a 197 KB local model. |
 
-**[One Byte Apart ↗](https://balanov.github.io/one-byte-apart/)** &nbsp; Two failures look identical. Reveal the byte that separates them.
+<sub>GitHub snapshot · 29 Dec 2026 · 314 stars and 60 forks across these six independent projects.</sub>
+
+**Recorded Windows tests** · [Skein stopped 160/160 process trees](https://github.com/Balanov/skein/blob/64240e57a8582c58c92045ee5a859f8c75448726/bench/results/windows-amd64-stop.json) · [Equal passed 22/22 API checks](https://github.com/Balanov/equal/blob/8b7198a52fc04fbc590f9caa747f330168a85355/bench/results/windows-amd64-proof.json)
+
+**Try it in your browser:** [Reveal one missing byte](https://balanov.github.io/one-byte-apart/) · [Find the odd failure in 100 logs](https://balanov.github.io/chunk-fold/?case=http) · [Watch the $100 test](https://github.com/Balanov/proof-mcp#readme)
 
 <details>
-<summary><strong>Inside the $100 test</strong> · How a passing test hid a bug</summary>
+<summary><strong>Engineering checks</strong> · What the tests measured</summary>
+
+- **[uncut](https://github.com/Balanov/uncut)** · Six recorded checks cover byte transport and explicit rejection of a truncated response. A provider can still cut an answer. The point is to surface it.
+- **[skein](https://github.com/Balanov/skein)** · The stop test covered 20 runs of eight parent–child process trees. It checked that the child processes stopped sending heartbeats, too.
+- **[equal](https://github.com/Balanov/equal)** · The recorded end-to-end example passed 22 checks, from capture and redaction to offline replay. A replay with no recorded match fails instead of calling the live API.
+- **[verdict](https://github.com/Balanov/verdict)** · When pytest collected zero tests, the classifier returned `unknown`. Its prediction is advisory, not a guarantee of success.
+
+These are project test results, not production success rates.
+
+</details>
+
+<details>
+<summary><strong>A working example: the $100 test</strong> · How one passing test hid a bug</summary>
 
 Orders of $100 or more ship free. I wrote `subtotal > 100` instead of `subtotal >= 100`.
 
@@ -32,11 +52,9 @@ A count tells you how many tests ran, not which ones. Run the test by name when 
 </details>
 
 <details>
-<summary><strong>Tools by task</strong> · Run agents, inspect APIs and verify payments</summary>
+<summary><strong>More infrastructure</strong> · APIs, payment trails and local tools</summary>
 
-**Run agents locally** · [uncut](https://github.com/Balanov/uncut) for headless runs, [shim](https://github.com/Balanov/shim) for the terminal, [skein](https://github.com/Balanov/skein) for coordinating agents.
-
-**Check tool calls** · [verdict](https://github.com/Balanov/verdict) classifies command outcomes. [equal](https://github.com/Balanov/equal) turns API traffic into a local sandbox and an OpenAPI spec. [latch](https://github.com/Balanov/latch) connects agents and services over HTTPS.
+**Connect and approve** · [shim](https://github.com/Balanov/shim) brings tools into the terminal. [latch](https://github.com/Balanov/latch) defines the exchange between an agent and a service: quote, approval, commit and receipt. [Latch in the official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.Balanov%2Flatch/versions/0.2.4).
 
 **Inspect code and systems** · [GHOST](https://github.com/Balanov/ghost-research) looks for repeated work in source code. [Setti](https://github.com/Balanov/setti) finds Windows settings. [asbuilt](https://github.com/Balanov/asbuilt) inventories a server.
 
