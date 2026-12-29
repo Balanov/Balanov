@@ -11,6 +11,10 @@
   </p>
 </div>
 
+[![What did the agent actually do?](docs/readme/field-note.svg)](https://github.com/Balanov/proof-mcp)
+
+**[proof-mcp](https://github.com/Balanov/proof-mcp)** · Recheck what a command actually proved. One passing test can still hide a missing one.
+
 I build small, fail-closed tools for AI agents and write about how I choose them.
 
 **[Chunk Fold](https://github.com/Balanov/chunk-fold)** · Find one different failure among 100 logs without sending every stack to an AI agent. [Try the API test](https://balanov.github.io/chunk-fold/?case=http) or [run the CLI](https://www.npmjs.com/package/chunk-fold).
