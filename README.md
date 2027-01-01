@@ -97,7 +97,7 @@ Recorded Windows runs, not production guarantees. Open a result for the raw data
 - **Applications and distribution** · [BAIagent Director](https://github.com/Balanov/baiagent-director) · [BAIagent Free](https://github.com/Balanov/baiagent-free) · [Partner pilots](https://github.com/Balanov/baiagent-distribution) · [Enterprise](https://github.com/Balanov/balanov-pro-enterprise) · [2AOS](https://github.com/Balanov/2aos-core) · [Svoi](https://github.com/Balanov/svoi)
 - **Profile and navigation** · [Balanov](https://github.com/Balanov/Balanov)
 
-GitHub snapshot, 29 Dec 2026: **386 stars and 74 forks** across 33 public repositories owned by Balanov, excluding forks of other repositories. Counts are summed per repository, not unique users.
+GitHub snapshot, 1 Jan 2027: **386 stars and 75 forks** across 33 public repositories owned by Balanov, excluding forks of other repositories. Counts are summed per repository, not unique users.
 
 </details>
 
@@ -109,6 +109,12 @@ I study where AI-assisted code goes and how open-source projects attract attenti
 **Guides in Russian** · [Working with AI agents](https://balanov.pro/ai-agents/) · [Setup](https://balanov.pro/ai-agent-setup/) · [Chat](https://balanov.pro/ai-agent-chat/) · [Multi-agent systems](https://balanov.pro/ai-agent-system/) · [Learning to work with agents](https://balanov.pro/ai-agent-learning/)
 
 </details>
+
+## Articles
+
+- [One Byte Apart: what a coding agent sends when tool output is truncated](https://balanov.hashnode.dev/one-byte-apart-what-a-coding-agent-sends-when-tool-output-is-truncated) · [dev.to](https://dev.to/balanov/one-byte-apart-what-a-coding-agent-sends-when-tool-output-is-truncated-2jk6)
+- [GHOST: a local scanner that suggests moving work out of loops](https://balanov.hashnode.dev/ghost-a-local-scanner-that-suggests-moving-work-out-of-loops) · [dev.to](https://dev.to/balanov/ghost-a-local-scanner-that-suggests-moving-work-out-of-loops-ml3)
+- [I built a 3.5 MB launcher for Windows Settings: 47 ms instead of 488 ms](https://balanov.hashnode.dev/i-built-a-3-5-mb-launcher-for-windows-settings-47-ms-instead-of-488-ms) · [dev.to](https://dev.to/balanov/i-built-a-35-mb-launcher-for-windows-settings-47-ms-instead-of-488-ms)
 
 ---
 
