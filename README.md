@@ -27,7 +27,7 @@ Choose the part you need. The tools work independently, from the first command t
 | Your task | Where to start |
 |:---|:---|
 | **Run an agent** | [shim](https://github.com/Balanov/shim#readme) connects models and tools in your terminal. [uncut](https://github.com/Balanov/uncut#readme) flags a response that ends too early. |
-| **Control actions** | [skein](https://github.com/Balanov/skein#readme) stops workers and rejects late results. [latch](https://github.com/Balanov/latch#readme) lets a service require approval before it acts. |
+| **Control actions** | [skein](https://github.com/Balanov/skein#readme) stops workers and rejects late results. [latch](https://github.com/Balanov/latch#readme) lets a service require approval before it acts. [cordon](https://github.com/Balanov/cordon#readme) runs a skill command without network or secrets. |
 | **Test an API** | [equal](https://github.com/Balanov/equal#readme) replays recorded traffic after the server shuts down. A compatibility check pinpoints changed fields such as `body/name`. |
 | **Check the result** | [verdict](https://github.com/Balanov/verdict#readme) interprets command output. [proof-mcp](https://github.com/Balanov/proof-mcp#readme) checks your requirements. [Office Proof](https://github.com/Balanov/office-proof-mcp#readme) compares a slide against its workbook. |
 
@@ -86,10 +86,10 @@ Recorded Windows runs, not production guarantees. Open a result for the raw data
 [Find the odd log in 100](https://balanov.github.io/chunk-fold/?case=http) · [Compare two €146 receipts](https://github.com/Balanov/pact-conformance) · [Remove a project from the atlas](https://balanov.github.io/machine-labor-atlas/#lab)
 
 <details>
-<summary><strong>All 33 public repositories</strong> · grouped by what you want to do</summary>
+<summary><strong>All 39 public repositories</strong> · grouped by what you want to do</summary>
 
-- **Run agents** · [uncut](https://github.com/Balanov/uncut) · [shim](https://github.com/Balanov/shim) · [skein](https://github.com/Balanov/skein) · [until](https://github.com/Balanov/until)
-- **Connect services and test APIs** · [latch](https://github.com/Balanov/latch) ([MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.Balanov%2Flatch/versions/0.2.4)) · [equal](https://github.com/Balanov/equal) · [mcp-attest](https://github.com/Balanov/mcp-attest)
+- **Run agents** · [uncut](https://github.com/Balanov/uncut) · [shim](https://github.com/Balanov/shim) · [skein](https://github.com/Balanov/skein) · [until](https://github.com/Balanov/until) · [smartquick](https://github.com/Balanov/smartquick) · [cordon](https://github.com/Balanov/cordon)
+- **Connect services and test APIs** · [latch](https://github.com/Balanov/latch) ([MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.Balanov%2Flatch/versions/0.2.4)) · [equal](https://github.com/Balanov/equal) · [mcp-attest](https://github.com/Balanov/mcp-attest) · [42-mcp-bridge](https://github.com/Balanov/42-mcp-bridge) · [mail-proof-mcp](https://github.com/Balanov/mail-proof-mcp)
 - **Verify results and inspect failures** · [verdict](https://github.com/Balanov/verdict) · [proof-mcp](https://github.com/Balanov/proof-mcp) · [office-proof-mcp](https://github.com/Balanov/office-proof-mcp) · [Chunk Fold](https://github.com/Balanov/chunk-fold) ([CLI](https://www.npmjs.com/package/chunk-fold)) · [One Byte Apart](https://github.com/Balanov/one-byte-apart#readme) · [priemka](https://github.com/Balanov/priemka) · [held](https://github.com/Balanov/held)
 - **Check an agent payment trail** · [PACT specification](https://github.com/Balanov/pact) · [Reference store](https://github.com/Balanov/pact-store) · [Offline verifier](https://github.com/Balanov/attest) · [Shop-side conformance](https://github.com/Balanov/merchant-pact) · [Niche instance](https://github.com/Balanov/agent-payments-pact) · [CI checks](https://github.com/Balanov/pact-conformance) · [Awesome PACT](https://github.com/Balanov/awesome-pact)
 - **Inspect software and machines** · [GHOST](https://github.com/Balanov/ghost-research) · [asbuilt](https://github.com/Balanov/asbuilt) · [Setti](https://github.com/Balanov/setti)
@@ -97,7 +97,7 @@ Recorded Windows runs, not production guarantees. Open a result for the raw data
 - **Applications and distribution** · [BAIagent Director](https://github.com/Balanov/baiagent-director) · [BAIagent Free](https://github.com/Balanov/baiagent-free) · [Partner pilots](https://github.com/Balanov/baiagent-distribution) · [Enterprise](https://github.com/Balanov/balanov-pro-enterprise) · [2AOS](https://github.com/Balanov/2aos-core) · [Svoi](https://github.com/Balanov/svoi)
 - **Profile and navigation** · [Balanov](https://github.com/Balanov/Balanov)
 
-GitHub snapshot, 1 Jan 2027: **386 stars and 75 forks** across 33 public repositories owned by Balanov, excluding forks of other repositories. Counts are summed per repository, not unique users.
+GitHub snapshot, 2 Jan 2027: **386 stars and 76 forks** across 39 public repositories owned by Balanov, excluding forks of other repositories. Counts are summed per repository, not unique users.
 
 </details>
 
